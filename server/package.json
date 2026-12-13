@@ -1,0 +1,13 @@
+{
+  "name": "spoilershield-server",
+  "version": "1.0.0",
+  "description": "SpoilerShield backend (Node.js + Express)",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "node --watch index.js"
+  },
+  "dependencies": {
+    "express": "^5.3.0"
+  }
+}
