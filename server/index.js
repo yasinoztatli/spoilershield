@@ -1,6 +1,7 @@
 const express = require("express");
 const logger = require("./middleware/logger");
 const errorHandler = require("./middleware/errorHandler");
+const db = require("./db");
 
 const app = express();
 const PORT = 3000;
@@ -9,7 +10,8 @@ app.use(express.json());
 app.use(logger);
 
 app.get("/api/health", (req, res) => {
-  res.json({ status: "ok" });
+  const result = db.prepare("SELECT COUNT(*) AS count FROM media").get();
+  res.json({ status: "ok", mediaCount: result.count });
 });
 
 // any route that didn't match above
