@@ -4,6 +4,7 @@ const errorHandler = require("./middleware/errorHandler");
 const db = require("./db");
 const authRoutes = require("./routes/auth");
 const mediaRoutes = require("./routes/media");
+const postRoutes = require("./routes/posts");
 
 const app = express();
 const PORT = 3000;
@@ -18,6 +19,7 @@ app.get("/api/health", (req, res) => {
 
 app.use("/api/auth", authRoutes);
 app.use("/api/media", mediaRoutes);
+app.use("/api/posts", postRoutes);
 
 // any route that didn't match above
 app.use((req, res) => {
