@@ -1,7 +1,8 @@
 const Database = require("better-sqlite3");
 const path = require("path");
 
-const db = new Database(path.join(__dirname, "database.db"));
+// tests set DB_FILE=":memory:" so they don't touch the real database
+const db = new Database(process.env.DB_FILE || path.join(__dirname, "database.db"));
 
 // sqlite ignores foreign keys unless this is turned on
 db.pragma("foreign_keys = ON");

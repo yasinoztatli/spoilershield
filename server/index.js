@@ -29,6 +29,11 @@ app.use((req, res) => {
 // error handler has to be registered last
 app.use(errorHandler);
 
-app.listen(PORT, () => {
-  console.log(`Server running on http://localhost:${PORT}`);
-});
+// only listen when started with "node index.js", tests start their own server
+if (require.main === module) {
+  app.listen(PORT, () => {
+    console.log(`Server running on http://localhost:${PORT}`);
+  });
+}
+
+module.exports = app;
