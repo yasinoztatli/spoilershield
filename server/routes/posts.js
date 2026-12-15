@@ -15,6 +15,18 @@ function findPostWithUser(id) {
     .get(id);
 }
 
+// returns an error message, or null if the progress is valid for this title
+function checkProgress(progress, media) {
+  if (!Number.isInteger(progress) || progress < 1) {
+    return "Episode/minute must be a positive number";
+  }
+  if (progress > media.total_units) {
+    const unit = media.media_type === "Movie" ? "minutes" : "episodes";
+    return `${media.title} only has ${media.total_units} ${unit}`;
+  }
+  return null;
+}
+
 // theories of one title, e.g. GET /api/posts?media_id=1
 router.get("/", (req, res) => {
   const mediaId = req.query.media_id;
@@ -43,13 +55,15 @@ router.post("/", requireAuth, (req, res) => {
   if (!media_id || !heading || !content) {
     return res.status(400).json({ error: "Title, heading and content are required" });
   }
-  if (!Number.isInteger(progress) || progress < 1) {
-    return res.status(400).json({ error: "Episode/minute must be a positive number" });
-  }
 
   const media = db.prepare("SELECT * FROM media WHERE id = ?").get(media_id);
   if (!media) {
     return res.status(404).json({ error: "Title not found" });
+  }
+
+  const progressError = checkProgress(progress, media);
+  if (progressError) {
+    return res.status(400).json({ error: progressError });
   }
 
   const result = db
@@ -91,8 +105,11 @@ router.put("/:id", requireAuth, (req, res) => {
   if (!heading || !content) {
     return res.status(400).json({ error: "Heading and content are required" });
   }
-  if (!Number.isInteger(progress) || progress < 1) {
-    return res.status(400).json({ error: "Episode/minute must be a positive number" });
+
+  const media = db.prepare("SELECT * FROM media WHERE id = ?").get(post.media_id);
+  const progressError = checkProgress(progress, media);
+  if (progressError) {
+    return res.status(400).json({ error: progressError });
   }
 
   db.prepare("UPDATE posts SET progress_unit = ?, heading = ?, content = ? WHERE id = ?").run(
