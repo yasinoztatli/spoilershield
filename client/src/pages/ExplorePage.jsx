@@ -1,6 +1,9 @@
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import { apiRequest } from "../api.js";
+import { useAuth } from "../AuthContext.jsx";
 import MediaCard from "../components/MediaCard.jsx";
+import AddMediaForm from "../components/AddMediaForm.jsx";
 
 function ExplorePage() {
   const [mediaList, setMediaList] = useState([]);
@@ -8,6 +11,9 @@ function ExplorePage() {
   const [error, setError] = useState("");
   const [search, setSearch] = useState("");
   const [typeFilter, setTypeFilter] = useState("All");
+  const [showForm, setShowForm] = useState(false);
+
+  const { user } = useAuth();
 
   // load the titles once when the page opens
   useEffect(() => {
@@ -24,10 +30,29 @@ function ExplorePage() {
     return matchesSearch && matchesType;
   });
 
+  function handleAdded(media) {
+    // a new title has no theories yet
+    const newList = [...mediaList, { ...media, theory_count: 0 }];
+    newList.sort((a, b) => a.title.localeCompare(b.title));
+    setMediaList(newList);
+    setShowForm(false);
+  }
+
   return (
     <div>
-      <h1>Explore</h1>
+      <div className="explore-header">
+        <h1>Explore</h1>
+        {user ? (
+          <button onClick={() => setShowForm(!showForm)}>
+            {showForm ? "Cancel" : "+ Add a title"}
+          </button>
+        ) : (
+          <Link to="/login">Log in to add a title</Link>
+        )}
+      </div>
       <p className="subtitle">Pick a title and read theories without spoilers.</p>
+
+      {showForm && user && <AddMediaForm onAdded={handleAdded} />}
 
       <div className="filters">
         <input

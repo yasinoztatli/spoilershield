@@ -111,6 +111,12 @@ textarea {
 
 /* explore page */
 
+.explore-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
 .subtitle {
   color: #6b7280;
 }
@@ -166,4 +172,29 @@ textarea {
 
 .theory-count {
   font-weight: bold;
+}
+
+/* add title form */
+
+.add-form {
+  margin-top: 16px;
+  padding: 16px;
+  background-color: white;
+  border-radius: 8px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+}
+
+.add-form h3 {
+  margin-top: 0;
+}
+
+.add-form-fields {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.add-form-fields input:first-child {
+  flex: 1;
+  min-width: 180px;
 }
