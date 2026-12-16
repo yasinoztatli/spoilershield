@@ -108,3 +108,52 @@ textarea {
   gap: 4px;
   font-size: 14px;
 }
+
+/* explore page */
+
+.subtitle {
+  color: #6b7280;
+}
+
+.media-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.media-card {
+  display: block;
+  padding: 16px;
+  background-color: white;
+  border-radius: 8px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+  color: inherit;
+  text-decoration: none;
+}
+
+.media-card:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.media-card h3 {
+  margin: 10px 0 6px;
+}
+
+.media-card p {
+  margin: 4px 0;
+  color: #6b7280;
+  font-size: 14px;
+}
+
+.media-type {
+  padding: 2px 8px;
+  border-radius: 10px;
+  background-color: #e0e7ff;
+  color: #4338ca;
+  font-size: 12px;
+}
+
+.theory-count {
+  font-weight: bold;
+}
