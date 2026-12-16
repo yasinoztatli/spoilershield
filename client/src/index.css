@@ -115,6 +115,16 @@ textarea {
   color: #6b7280;
 }
 
+.filters {
+  display: flex;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.filters input {
+  flex: 1;
+}
+
 .media-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
