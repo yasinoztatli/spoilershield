@@ -198,3 +198,45 @@ textarea {
   flex: 1;
   min-width: 180px;
 }
+
+/* theory board */
+
+.media-header {
+  margin: 16px 0 24px;
+}
+
+.media-header h1 {
+  margin: 10px 0 4px;
+}
+
+.post-card {
+  margin-bottom: 14px;
+  padding: 16px;
+  background-color: white;
+  border-radius: 8px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+}
+
+.post-card h3 {
+  margin: 10px 0 6px;
+}
+
+.post-card p {
+  margin: 0;
+  line-height: 1.5;
+}
+
+.post-meta {
+  display: flex;
+  justify-content: space-between;
+  color: #6b7280;
+  font-size: 13px;
+}
+
+.progress-tag {
+  padding: 2px 8px;
+  border-radius: 10px;
+  background-color: #fef3c7;
+  color: #92400e;
+  font-weight: bold;
+}

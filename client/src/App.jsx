@@ -3,6 +3,7 @@ import Navbar from "./components/Navbar.jsx";
 import ExplorePage from "./pages/ExplorePage.jsx";
 import LoginPage from "./pages/LoginPage.jsx";
 import RegisterPage from "./pages/RegisterPage.jsx";
+import MediaPage from "./pages/MediaPage.jsx";
 
 function App() {
   return (
@@ -11,6 +12,7 @@ function App() {
       <div className="container">
         <Routes>
           <Route path="/" element={<ExplorePage />} />
+          <Route path="/media/:id" element={<MediaPage />} />
           <Route path="/login" element={<LoginPage />} />
           <Route path="/register" element={<RegisterPage />} />
         </Routes>
