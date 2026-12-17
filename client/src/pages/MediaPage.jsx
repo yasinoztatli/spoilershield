@@ -1,12 +1,15 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { apiRequest } from "../api.js";
+import { useAuth } from "../AuthContext.jsx";
 import TheoryPostCard from "../components/TheoryPostCard.jsx";
 import ProgressFilterBar from "../components/ProgressFilterBar.jsx";
+import NewTheoryForm from "../components/NewTheoryForm.jsx";
 
 function MediaPage() {
   // the id comes from the url, e.g. /media/3
   const { id } = useParams();
+  const { user } = useAuth();
 
   const [media, setMedia] = useState(null);
   const [posts, setPosts] = useState([]);
@@ -19,6 +22,12 @@ function MediaPage() {
     setCurrentProgress(value);
     // remember the progress so the user doesn't have to set it every time
     localStorage.setItem(`progress-${id}`, value);
+  }
+
+  function handlePosted(post) {
+    const newPosts = [...posts, post];
+    newPosts.sort((a, b) => a.progress_unit - b.progress_unit);
+    setPosts(newPosts);
   }
 
   useEffect(() => {
@@ -59,6 +68,17 @@ function MediaPage() {
         unit={unit}
         onChange={handleProgressChange}
       />
+
+      {user ? (
+        <NewTheoryForm media={media} unit={unit} onPosted={handlePosted} />
+      ) : (
+        <p>
+          <Link to="/login" state={{ from: `/media/${id}` }}>
+            Log in
+          </Link>{" "}
+          to share your own theory.
+        </p>
+      )}
 
       <h2>Theories</h2>
       {posts.length === 0 && <p>No theories yet. Be the first one!</p>}

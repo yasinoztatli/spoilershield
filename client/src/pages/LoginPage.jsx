@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { apiRequest } from "../api.js";
 import { useAuth } from "../AuthContext.jsx";
 
@@ -10,6 +10,7 @@ function LoginPage() {
 
   const { login } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
 
   async function handleSubmit(e) {
     e.preventDefault();
@@ -18,7 +19,8 @@ function LoginPage() {
     try {
       const data = await apiRequest("/auth/login", "POST", { username, password });
       login(data.token, data.user);
-      navigate("/");
+      // go back to the page that sent the user here, if there is one
+      navigate(location.state?.from || "/");
     } catch (err) {
       setError(err.message);
     }

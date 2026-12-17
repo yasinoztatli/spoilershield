@@ -276,3 +276,35 @@ textarea {
 .reveal-button:hover {
   background-color: #d97706;
 }
+
+/* new theory form */
+
+.theory-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 16px;
+  padding: 16px;
+  background-color: white;
+  border-radius: 8px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+}
+
+.theory-form h3 {
+  margin: 0;
+}
+
+.theory-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 14px;
+}
+
+.theory-form input[type="number"] {
+  width: 100px;
+}
+
+.theory-form button {
+  align-self: flex-start;
+}
