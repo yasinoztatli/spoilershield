@@ -21,6 +21,7 @@ function Navbar() {
 
         {user ? (
           <>
+            <NavLink to="/my-posts">My Posts</NavLink>
             <span className="nav-user">@{user.username}</span>
             <button onClick={handleLogout}>Log out</button>
           </>

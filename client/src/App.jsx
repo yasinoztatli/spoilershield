@@ -4,6 +4,7 @@ import ExplorePage from "./pages/ExplorePage.jsx";
 import LoginPage from "./pages/LoginPage.jsx";
 import RegisterPage from "./pages/RegisterPage.jsx";
 import MediaPage from "./pages/MediaPage.jsx";
+import MyPostsPage from "./pages/MyPostsPage.jsx";
 
 function App() {
   return (
@@ -13,6 +14,7 @@ function App() {
         <Routes>
           <Route path="/" element={<ExplorePage />} />
           <Route path="/media/:id" element={<MediaPage />} />
+          <Route path="/my-posts" element={<MyPostsPage />} />
           <Route path="/login" element={<LoginPage />} />
           <Route path="/register" element={<RegisterPage />} />
         </Routes>
