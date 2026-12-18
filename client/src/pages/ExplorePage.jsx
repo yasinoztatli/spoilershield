@@ -23,7 +23,7 @@ function ExplorePage() {
       .finally(() => setLoading(false));
   }, []);
 
-  // the list is small, so filtering is done here instead of on the server
+  // search and type filter
   const filteredList = mediaList.filter((media) => {
     const matchesSearch = media.title.toLowerCase().includes(search.toLowerCase());
     const matchesType = typeFilter === "All" || media.media_type === typeFilter;
@@ -31,7 +31,6 @@ function ExplorePage() {
   });
 
   function handleAdded(media) {
-    // a new title has no theories yet
     const newList = [...mediaList, { ...media, theory_count: 0 }];
     newList.sort((a, b) => a.title.localeCompare(b.title));
     setMediaList(newList);

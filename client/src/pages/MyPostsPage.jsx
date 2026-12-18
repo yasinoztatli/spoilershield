@@ -9,7 +9,7 @@ function MyPostsPage() {
 
   const [posts, setPosts] = useState([]);
   const [error, setError] = useState("");
-  // id of the post that is being edited, null when nothing is
+  // null when nothing is being edited
   const [editingId, setEditingId] = useState(null);
 
   useEffect(() => {
@@ -22,7 +22,7 @@ function MyPostsPage() {
   }, [user]);
 
   function handleSaved(updated) {
-    // keep the title fields from the list, the server only sends the post back
+    // the server doesn't send the title back, so keep the old fields
     setPosts(posts.map((post) => (post.id === updated.id ? { ...post, ...updated } : post)));
     setEditingId(null);
   }

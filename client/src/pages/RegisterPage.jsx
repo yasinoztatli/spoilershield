@@ -18,7 +18,6 @@ function RegisterPage() {
 
     try {
       const data = await apiRequest("/auth/register", "POST", { username, email, password });
-      // the server returns a token right away, so the user is logged in after registering
       login(data.token, data.user);
       navigate("/");
     } catch (err) {

@@ -20,7 +20,7 @@ function MediaPage() {
 
   function handleProgressChange(value) {
     setCurrentProgress(value);
-    // remember the progress so the user doesn't have to set it every time
+    // save the progress for this title
     localStorage.setItem(`progress-${id}`, value);
   }
 

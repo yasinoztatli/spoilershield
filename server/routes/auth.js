@@ -3,7 +3,6 @@ const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
 const db = require("../db");
 const { JWT_SECRET } = require("../config");
-const requireAuth = require("../middleware/auth");
 
 const router = express.Router();
 
@@ -57,10 +56,6 @@ router.post("/login", (req, res) => {
     token: createToken(user),
     user: { id: user.id, username: user.username },
   });
-});
-
-router.get("/me", requireAuth, (req, res) => {
-  res.json({ user: { id: req.user.id, username: req.user.username } });
 });
 
 module.exports = router;

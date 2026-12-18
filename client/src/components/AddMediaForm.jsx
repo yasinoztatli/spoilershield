@@ -21,7 +21,6 @@ function AddMediaForm({ onAdded }) {
       setTitle("");
       setTotalUnits("");
     } catch (err) {
-      // inputs are only cleared on success, so nothing typed is lost here
       setError(err.message);
     }
   }
