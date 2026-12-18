@@ -390,3 +390,10 @@ textarea {
     margin: 20px auto;
   }
 }
+
+/* 404 page */
+
+.not-found {
+  margin-top: 60px;
+  text-align: center;
+}

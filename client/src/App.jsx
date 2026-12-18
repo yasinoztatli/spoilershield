@@ -5,6 +5,7 @@ import LoginPage from "./pages/LoginPage.jsx";
 import RegisterPage from "./pages/RegisterPage.jsx";
 import MediaPage from "./pages/MediaPage.jsx";
 import MyPostsPage from "./pages/MyPostsPage.jsx";
+import NotFoundPage from "./pages/NotFoundPage.jsx";
 
 function App() {
   return (
@@ -15,6 +16,8 @@ function App() {
           <Route path="/" element={<ExplorePage />} />
           <Route path="/media/:id" element={<MediaPage />} />
           <Route path="/my-posts" element={<MyPostsPage />} />
+          {/* any other url */}
+          <Route path="*" element={<NotFoundPage />} />
           <Route path="/login" element={<LoginPage />} />
           <Route path="/register" element={<RegisterPage />} />
         </Routes>

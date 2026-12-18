@@ -58,7 +58,8 @@ function MediaPage() {
         <span className="media-type">{media.media_type}</span>
         <h1>{media.title}</h1>
         <p className="subtitle">
-          {media.total_units} {unit.toLowerCase()}s &middot; {posts.length} theories
+          {media.total_units} {unit.toLowerCase()}s &middot; {posts.length}{" "}
+          {posts.length === 1 ? "theory" : "theories"}
         </p>
       </div>
 

@@ -10,7 +10,9 @@ function MediaCard({ media }) {
       <p>
         {media.total_units} {unit}
       </p>
-      <p className="theory-count">{media.theory_count} theories</p>
+      <p className="theory-count">
+        {media.theory_count} {media.theory_count === 1 ? "theory" : "theories"}
+      </p>
     </Link>
   );
 }
